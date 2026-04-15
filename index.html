@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Ledger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Custom budgeting without the prebuilt baggage</p>
+          <h1>Build a money tracker around your real life.</h1>
+          <p class="hero-text">
+            Edit categories, set your own monthly targets, and log income or
+            expenses without getting trapped in someone else’s rigid workflow.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p>Current month</p>
+          <h2 id="monthLabel">April 2026</h2>
+          <div class="hero-metrics">
+            <div>
+              <span>Budgeted</span>
+              <strong id="heroBudgeted">$0</strong>
+            </div>
+            <div>
+              <span>Spent</span>
+              <strong id="heroSpent">$0</strong>
+            </div>
+            <div>
+              <span>Left</span>
+              <strong id="heroRemaining">$0</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Quick capture</p>
+              <h3>Add a transaction</h3>
+            </div>
+          </div>
+          <form id="transactionForm" class="stacked-form">
+            <label>
+              Title
+              <input
+                id="transactionTitle"
+                name="title"
+                type="text"
+                placeholder="Rent, groceries, freelance invoice..."
+                required
+              />
+            </label>
+
+            <div class="two-up">
+              <label>
+                Amount
+                <input
+                  id="transactionAmount"
+                  name="amount"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                />
+              </label>
+              <label>
+                Type
+                <select id="transactionType" name="type">
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="two-up">
+              <label>
+                Date
+                <input id="transactionDate" name="date" type="date" required />
+              </label>
+              <label>
+                Category
+                <select id="transactionCategory" name="categoryId"></select>
+              </label>
+            </div>
+
+            <label>
+              Notes
+              <textarea
+                id="transactionNotes"
+                name="notes"
+                rows="3"
+                placeholder="Optional context or reminder"
+              ></textarea>
+            </label>
+
+            <button type="submit" class="primary-button">Save transaction</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Monthly picture</p>
+              <h3>Budget overview</h3>
+            </div>
+            <button id="resetDemo" class="ghost-button" type="button">
+              Reset sample data
+            </button>
+          </div>
+          <div class="summary-grid" id="summaryGrid"></div>
+        </section>
+
+        <section class="panel categories-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Make it yours</p>
+              <h3>Categories and budgets</h3>
+            </div>
+            <div class="panel-actions">
+              <button id="exportData" class="ghost-button" type="button">
+                Export data
+              </button>
+              <label class="file-button">
+                Import data
+                <input id="importData" type="file" accept="application/json" />
+              </label>
+            </div>
+          </div>
+
+          <form id="categoryForm" class="inline-form">
+            <label>
+              Category name
+              <input
+                id="categoryName"
+                name="name"
+                type="text"
+                placeholder="Dining, pets, side hustle..."
+                required
+              />
+            </label>
+            <label>
+              Monthly budget
+              <input
+                id="categoryBudget"
+                name="budget"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                required
+              />
+            </label>
+            <button type="submit" class="secondary-button">Add category</button>
+          </form>
+
+          <div id="categoryList" class="category-list"></div>
+        </section>
+
+        <section class="panel transactions-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">What just happened</p>
+              <h3>Recent transactions</h3>
+            </div>
+          </div>
+          <div id="transactionsList" class="transactions-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="summaryCardTemplate">
+      <article class="summary-card">
+        <div class="summary-header">
+          <div>
+            <p class="summary-name"></p>
+            <strong class="summary-value"></strong>
+          </div>
+          <span class="summary-caption"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
